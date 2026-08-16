@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apex Ops</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <section id="login-screen" class="login-screen">
+    <form id="login-form" class="login-card" autocomplete="off">
+      <div class="login-brand">
+        <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <rect width="40" height="40" rx="12" fill="#141b24"/>
+          <path d="M8 26 L20 8 L32 26" fill="none" stroke="#3ee0b2" stroke-width="2.6" stroke-linejoin="round"/>
+          <circle cx="20" cy="27.5" r="3.2" fill="#6ea8ff"/>
+        </svg>
+        <div>
+          <h1>Apex Ops</h1>
+          <span>Revenue command</span>
+        </div>
+      </div>
+      <div class="login-copy">
+        <h2>Sign in</h2>
+        <p>Demo workspace is ready. Continue to open the dashboard.</p>
+      </div>
+      <label class="field">
+        <span>Access ID</span>
+        <input id="access-id" type="password" value="admin" maxlength="32" />
+      </label>
+      <label class="field">
+        <span>Passcode</span>
+        <input id="passcode" type="password" value="apex-demo" maxlength="32" />
+      </label>
+      <button class="login-btn" type="submit">Enter dashboard</button>
+      <p class="login-foot">Protected demo · Stripe · GoHighLevel · Meta Ads</p>
+    </form>
+  </section>
+
+  <div id="scrim" class="scrim"></div>
+
+  <div id="app-shell" class="app-shell app-hidden">
+    <aside id="sidebar" class="sidebar">
+      <div class="side-brand">
+        <svg class="logo-mark" viewBox="0 0 40 40" width="32" height="32" aria-hidden="true">
+          <rect width="40" height="40" rx="12" fill="#1a2330"/>
+          <path d="M8 26 L20 8 L32 26" fill="none" stroke="#3ee0b2" stroke-width="2.6" stroke-linejoin="round"/>
+          <circle cx="20" cy="27.5" r="3.2" fill="#6ea8ff"/>
+        </svg>
+        <div>
+          <strong>Apex Ops</strong>
+          <small>Workspace</small>
+        </div>
+      </div>
+      <nav class="nav-list">
+        <button class="nav-btn active" data-view="summary" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          Summary
+        </button>
+        <button class="nav-btn" data-view="leads" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="3"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a3 3 0 0 1 0 5.75"/></svg>
+          Leads
+        </button>
+        <button class="nav-btn" data-view="appointments" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+          Appointments
+        </button>
+        <button class="nav-btn" data-view="sales" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 16l3-5 3 3 4-7"/></svg>
+          Sales
+        </button>
+        <button class="nav-btn" data-view="clients" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.2"/><path d="M5 19c1.5-3.2 4-5 7-5s5.5 1.8 7 5"/></svg>
+          Clients
+        </button>
+        <button class="nav-btn" data-view="eod" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>
+          EOD KPIs
+        </button>
+        <button class="nav-btn" data-view="recordings" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="6" width="16" height="12" rx="2"/><path d="M10 10l5 2-5 2v-4z"/></svg>
+          Recordings
+        </button>
+      </nav>
+      <div class="side-foot">
+        <button id="logout-btn" class="logout-btn" type="button">Sign out</button>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar">
+        <div style="display:flex;gap:10px;align-items:flex-start">
+          <button id="menu-btn" class="menu-btn" type="button" aria-label="Open menu">☰</button>
+          <div>
+            <h2 id="page-title">Summary</h2>
+            <p id="page-sub">Live snapshot across billing, CRM, and ads</p>
+          </div>
+        </div>
+        <div class="top-actions">
+          <span id="refresh-stamp" class="hint"></span>
+          <button id="refresh-btn" class="primary-btn" type="button">Refresh data</button>
+        </div>
+      </header>
+
+      <div class="tab-bar" id="tab-bar">
+        <button class="nav-btn active" data-view="summary" type="button">Summary</button>
+        <button class="nav-btn" data-view="leads" type="button">Leads</button>
+        <button class="nav-btn" data-view="appointments" type="button">Appointments</button>
+        <button class="nav-btn" data-view="sales" type="button">Sales</button>
+        <button class="nav-btn" data-view="clients" type="button">Clients</button>
+        <button class="nav-btn" data-view="eod" type="button">EOD KPIs</button>
+        <button class="nav-btn" data-view="recordings" type="button">Recordings</button>
+      </div>
+
+      <section class="filters">
+        <label class="filter">
+          <span>Date range</span>
+          <select id="filter-range">
+            <option value="7">Last 7 days</option>
+            <option value="30">Last 30 days</option>
+            <option value="90" selected>Last 90 days</option>
+            <option value="365">Last 12 months</option>
+            <option value="custom">Custom</option>
+          </select>
+        </label>
+        <label class="filter" id="custom-from" style="display:none">
+          <span>From</span>
+          <input id="filter-from" type="date" />
+        </label>
+        <label class="filter" id="custom-to" style="display:none">
+          <span>To</span>
+          <input id="filter-to" type="date" />
+        </label>
+        <label class="filter">
+          <span>Platform</span>
+          <select id="filter-platform">
+            <option value="all">All platforms</option>
+            <option value="Stripe">Stripe</option>
+            <option value="GoHighLevel">GoHighLevel</option>
+            <option value="Meta Ads">Meta Ads</option>
+          </select>
+        </label>
+        <label class="filter">
+          <span>Product</span>
+          <select id="filter-product">
+            <option value="all">All products</option>
+          </select>
+        </label>
+        <label class="filter">
+          <span>Source</span>
+          <select id="filter-source">
+            <option value="all">All sources</option>
+          </select>
+        </label>
+        <label class="filter">
+          <span>Payment status</span>
+          <select id="filter-status">
+            <option value="all">All statuses</option>
+            <option value="Paid">Paid</option>
+            <option value="Pending">Pending</option>
+            <option value="Refunded">Refunded</option>
+            <option value="Partial">Partial</option>
+            <option value="Failed">Failed</option>
+          </select>
+        </label>
+      </section>
+
+      <div class="content">
+        <section id="view-summary" class="view active">
+          <div id="metrics" class="metrics"></div>
+          <div class="grid-2">
+            <article class="panel">
+              <div class="panel-head">
+                <h3>Monthly revenue</h3>
+                <span>Net, selected range</span>
+              </div>
+              <div id="monthly-bars" class="chart-bars"></div>
+            </article>
+            <article class="panel">
+              <div class="panel-head">
+                <h3>Revenue over time</h3>
+                <span>Daily net</span>
+              </div>
+              <div id="revenue-line"></div>
+            </article>
+          </div>
+          <div class="grid-2">
+            <article class="panel">
+              <div class="panel-head">
+                <h3>Revenue by product</h3>
+                <span>Mix after refunds and fees</span>
+              </div>
+              <div id="product-bars"></div>
+            </article>
+            <article class="panel">
+              <div class="panel-head">
+                <h3>Traffic source</h3>
+                <span id="ad-spend"></span>
+              </div>
+              <div id="source-chart" class="sources"></div>
+              <p class="hint" style="margin-top:12px">Processing fees <span id="fees-total"></span></p>
+            </article>
+          </div>
+        </section>
+
+        <section id="view-leads" class="view">
+          <div id="pipeline" class="pipeline"></div>
+          <article class="panel">
+            <div class="panel-head">
+              <h3>Lead board</h3>
+              <span>GoHighLevel contacts, unique people</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Stage</th>
+                    <th>Source</th>
+                    <th>Owner</th>
+                    <th>Score</th>
+                    <th>Created</th>
+                  </tr>
+                </thead>
+                <tbody id="leads-table"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <section id="view-appointments" class="view">
+          <div id="appt-kpis" class="kpi-grid"></div>
+          <article class="panel" style="margin-top:12px">
+            <div class="panel-head">
+              <h3>Calendar</h3>
+              <span>GoHighLevel appointments</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>When</th>
+                    <th>Calendar</th>
+                    <th>Status</th>
+                    <th>Source</th>
+                  </tr>
+                </thead>
+                <tbody id="appt-table"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <section id="view-sales" class="view">
+          <article class="panel">
+            <div class="panel-head">
+              <h3>Transactions</h3>
+              <span>100 rows per page</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Date</th>
+                    <th>Customer</th>
+                    <th>Product</th>
+                    <th>Amount</th>
+                    <th>Fees</th>
+                    <th>Refund</th>
+                    <th>Net</th>
+                    <th>Status</th>
+                    <th>Platform</th>
+                    <th>Source</th>
+                  </tr>
+                </thead>
+                <tbody id="sales-table"></tbody>
+              </table>
+            </div>
+            <div class="pager">
+              <span id="page-info"></span>
+              <div class="pager-btns">
+                <button id="prev-page" class="ghost-btn" type="button">Previous</button>
+                <button id="next-page" class="ghost-btn" type="button">Next</button>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <section id="view-clients" class="view">
+          <article class="panel">
+            <div class="panel-head">
+              <h3>Client roster</h3>
+              <span id="client-count"></span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Phone</th>
+                    <th>Platforms</th>
+                    <th>Sources</th>
+                    <th>Status</th>
+                    <th>Orders</th>
+                    <th>LTV</th>
+                    <th>Last activity</th>
+                  </tr>
+                </thead>
+                <tbody id="clients-table"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <section id="view-eod" class="view">
+          <div id="eod-grid" class="kpi-grid"></div>
+        </section>
+
+        <section id="view-recordings" class="view">
+          <div id="recordings" class="list"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
